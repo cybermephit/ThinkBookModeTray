@@ -1,5 +1,7 @@
 # ThinkBook Mode Tray for Toolkit
 
+[Download plugin ZIP](https://github.com/cybermephit/ThinkBookModeTray/raw/refs/heads/main/dist/ThinkBookModeTray.Plugin.zip) · [Windows build](https://github.com/cybermephit/ThinkBookModeTray/actions/runs/51814586598)
+
 Experimental, Windows x64, ThinkBook Toolkit plugin API v2. The standalone EXE remains independent. Use one source of power-mode automation at a time.
 
 Import the plugin ZIP on the Plugins page, restart and review permissions before enabling. The plugin reads the Toolkit snapshot and sends mode changes via host.control. Right-click the separate letter icon to switch modes. Q means power saving, B intelligent, P performance, G Geek, S quiet performance and ? unavailable. The Toolkit refresh cadence determines latency.
