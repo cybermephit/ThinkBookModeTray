@@ -1,0 +1,22 @@
+name: Check TrayLLT
+on:
+  push:
+    branches: ['build/trayllt-check']
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: windows-2022
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: cybermephit/TrayLLT
+          ref: b5c1e580cca4e7a374761364ca751d3a8707e927
+          persist-credentials: false
+      - run: |
+          python -m pip install ziglang==0.15.2
+          $zigDir = python -c "import ziglang,os; print(os.path.dirname(ziglang.__file__))"
+          $env:PATH = "$zigDir;$env:PATH"
+          zig version
+          ./build.bat
