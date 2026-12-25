@@ -1,0 +1,34 @@
+name: Native Toolkit PR 8 test
+on:
+  push:
+    branches: ['build/native-pr8']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: cybermephit/ThinkBookToolkit
+          ref: 4a14e368f7116d5c433a73796fb790689a5a7e6c
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - run: ./scripts/build.ps1 -Configuration Debug -Publish -SelfContained
+      - name: Verify package
+        run: |
+          $folder = (Get-ChildItem dist -Recurse -Filter ThinkBookToolkit.exe | Select-Object -First 1).Directory.FullName
+          foreach ($file in 'ThinkBookToolkit.exe','ThinkBookToolkit.dll','coreclr.dll','ThinkBookToolkit.GpuWorker.exe','ThinkBookToolkit.Guardian.exe') {
+            if (!(Test-Path "$folder/$file")) { throw "Missing $file" }
+          }
+          "folder=$folder" >> $env:GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ThinkBookToolkit-PR8-win-x64
+          path: ${{ env.folder }}/
+          if-no-files-found: error
+          retention-days: 7
