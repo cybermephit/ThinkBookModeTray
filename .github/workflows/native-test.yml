@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: cybermephit/ThinkBookToolkit
-          ref: 4a14e368f7116d5c433a73796fb790689a5a7e6c
+          ref: ecc1b8ef80c0b002a5e01f7acfc7ae509c819e89
           submodules: recursive
           persist-credentials: false
       - uses: actions/setup-dotnet@v4
@@ -28,7 +28,7 @@ jobs:
           "folder=$folder" >> $env:GITHUB_ENV
       - uses: actions/upload-artifact@v4
         with:
-          name: ThinkBookToolkit-PR8-win-x64
+          name: ThinkBookToolkit-PR8-21R0-win-x64
           path: ${{ env.folder }}/
           if-no-files-found: error
           retention-days: 7
