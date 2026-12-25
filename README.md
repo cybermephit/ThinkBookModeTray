@@ -37,3 +37,7 @@ go build -ldflags="-H windowsgui -s -w" -o ThinkBookModeTray.exe main.go
 ```
 
 The mode mappings and service commands are based on [ThinkBook Toolkit](https://github.com/lhzlhz419/ThinkBookToolkit), particularly ItsModeDetector.cs and ItsModeController.cs. This is an independent utility.
+
+## ThinkBook Toolkit users
+
+An optional [Toolkit plugin](plugin/) adds a separate tray icon and source defaults. The standalone EXE does not require Toolkit.

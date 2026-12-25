@@ -1,0 +1,32 @@
+name: Build Toolkit plugin
+on:
+  push:
+    paths: ['plugin/**', '.github/workflows/plugin.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: lhzlhz419/ThinkBookToolkit
+          ref: 30ed0a1ef64e3d57988f6dcb83d04c34ccb580b2
+          path: toolkit
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - run: |
+          dotnet build plugin/ModeTray.csproj -c Release "-p:ToolkitRoot=$pwd/toolkit" -o output
+          if ($LASTEXITCODE) { exit 1 }
+          mkdir package
+          Copy-Item output/ModeTray.dll,plugin/plugin.json package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ThinkBookModeTray.Plugin
+          path: package/

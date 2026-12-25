@@ -1,0 +1,17 @@
+{
+  "Id": "cybermephit.mode-tray",
+  "Name": "ThinkBook Mode Tray",
+  "Version": "0.1.0",
+  "ApiVersion": 2,
+  "EntryAssembly": "ModeTray.dll",
+  "EntryType": "ModeTray.Plugin",
+  "Permissions": ["host.control", "data.read"],
+  "DataSubscriptions": ["Snapshot"],
+  "EventSubscriptions": ["performance.changed", "power.connected", "power.disconnected", "host.resume", "state.resync", "settings.changed"],
+  "Sensors": [],
+  "Pages": [{"Id":"cybermephit.mode-tray.settings","Title":{"English":"Mode tray","Chinese":"模式托盘"}}],
+  "Settings": [
+    {"Id":"battery","PageId":"cybermephit.mode-tray.settings","Title":{"English":"Battery default","Chinese":"电池默认模式"},"Kind":"choice","DefaultValue":"Unchanged","Choices":["Unchanged","Quiet","Balanced","Performance","Geek"]},
+    {"Id":"ac","PageId":"cybermephit.mode-tray.settings","Title":{"English":"Plugged-in default","Chinese":"插电默认模式"},"Kind":"choice","DefaultValue":"Unchanged","Choices":["Unchanged","Quiet","Balanced","Performance","Geek"]}
+  ]
+}
