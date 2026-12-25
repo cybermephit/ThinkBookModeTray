@@ -1,6 +1,6 @@
 # ThinkBook Mode Tray
 
-See the Lenovo Fn + Q mode in the Windows notification area and choose separate defaults for battery and AC power. Designed for the ThinkBook 16p G6 IAX.
+ThinkBook Mode Tray shows your Lenovo Fn+Q power mode in the Windows system tray. Right-click to switch modes or set separate defaults for battery and plugged-in use. The standalone EXE and PowerShell script work without ThinkBook Toolkit.
 
 [Download the Windows x64 EXE](https://github.com/cybermephit/ThinkBookModeTray/releases/download/v0.4/ThinkBookModeTray.exe) · [Release notes](https://github.com/cybermephit/ThinkBookModeTray/releases/tag/v0.4)
 
