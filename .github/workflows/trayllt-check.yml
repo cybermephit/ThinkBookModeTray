@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: cybermephit/TrayLLT
-          ref: 6049eca4536e3076723e50733a06a21504eb546f
+          ref: d986d279443a1f4e7d937ba219a7af6b9e66be63
           persist-credentials: false
       - run: |
           python -m pip install ziglang==0.15.2
