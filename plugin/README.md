@@ -1,5 +1,7 @@
 # ThinkBook Mode Tray for Toolkit
 
+This plugin adds a separate tray icon showing the current Lenovo power mode while ThinkBook Toolkit is running. Right-click to switch modes, or use the plugin settings to choose defaults for battery and plugged-in use.
+
 [Download plugin ZIP](https://github.com/cybermephit/ThinkBookModeTray/raw/refs/heads/main/dist/ThinkBookModeTray.Plugin.zip) · [Windows build](https://github.com/cybermephit/ThinkBookModeTray/actions/runs/51814586598)
 
 Experimental, Windows x64, ThinkBook Toolkit plugin API v2. The standalone EXE remains independent. Use one source of power-mode automation at a time.
