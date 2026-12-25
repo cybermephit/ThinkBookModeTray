@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: cybermephit/TrayLLT
-          ref: b536c3112aa1b4cf40ac923a25e28b9ebce4f703
+          ref: c23fa8bf60a327aa6a9e473066d1d220c7017bb6
           persist-credentials: false
       - run: |
           python -m pip install ziglang==0.15.2
@@ -24,7 +24,7 @@ jobs:
           (Get-FileHash TrayLLT.exe -Algorithm SHA256).Hash | Set-Content TrayLLT.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: TrayLLT-PR1-win-x64
+          name: TrayLLT-live-check-win-x64
           path: |
             TrayLLT.exe
             TrayLLT.sha256
